@@ -16,6 +16,8 @@
   const ROPE_SHOT_SPEED = 2700;
   const ENEMY_HOOK_RANGE = 500;
   const MAX_PARTICLES = 600;
+  const MAX_SHOCKWAVES = 80;
+  const MAX_FLOATING_TEXTS = 100;
   const SAVE_KEY = 'rope_fighter_save_v1';
 
   function clamp(val, min, max) {
@@ -389,6 +391,7 @@
     }
 
     spawnShockwave(x, y, color = '#00e5ff', maxRadius = 64) {
+      if (this.shockwaves.length >= MAX_SHOCKWAVES) return;
       this.shockwaves.push({
         x,
         y,
@@ -401,6 +404,7 @@
     }
 
     spawnText(x, y, text, color = '#ffffff', scale = 1) {
+      if (this.texts.length >= MAX_FLOATING_TEXTS) return;
       this.texts.push({
         x,
         y,
