@@ -2387,6 +2387,12 @@
         this._applyTouchVisibility();
       });
       window.addEventListener('blur', () => this._clearInputState());
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          this._clearInputState();
+          if (this.state === 'playing') this.togglePause();
+        }
+      });
 
       // Unlock WebAudio on first gesture
       const unlock = () => this.sound.unlock();
