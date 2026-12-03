@@ -2386,6 +2386,7 @@
         this._resize();
         this._applyTouchVisibility();
       });
+      window.addEventListener('blur', () => this._clearInputState());
 
       // Unlock WebAudio on first gesture
       const unlock = () => this.sound.unlock();
@@ -2590,6 +2591,17 @@
       if (code === 'KeyD' || code === 'ArrowRight') this.input.right = false;
       if (code === 'KeyW' || code === 'ArrowUp') this.input.reelIn = false;
       if (code === 'KeyS' || code === 'ArrowDown') this.input.extendOut = false;
+    }
+
+    _clearInputState() {
+      this.input.left = false;
+      this.input.right = false;
+      this.input.reelIn = false;
+      this.input.extendOut = false;
+      this.input.wheelDelta = 0;
+      this.touchControlsEl.querySelectorAll('.touch-btn.active').forEach((button) => {
+        button.classList.remove('active');
+      });
     }
 
     _resize() {
