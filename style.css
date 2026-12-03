@@ -223,6 +223,13 @@ kbd {
   font-weight: 700;
 }
 
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
 /* ==================== BUTTONS ==================== */
 .btn {
   position: relative;
