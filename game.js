@@ -2675,6 +2675,7 @@
 
     togglePause() {
       if (this.state === 'playing') {
+        this._clearInputState();
         this.state = 'paused';
         this.screens.pause.classList.add('screen--active');
       } else if (this.state === 'paused') {
