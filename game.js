@@ -3402,6 +3402,11 @@
         ctx.beginPath();
         ctx.arc(a.x, a.y, 5.5, 0, Math.PI * 2);
         ctx.fill();
+
+        ctx.font = '700 10px "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = inRange ? '#dff7ff' : '#8291a3';
+        ctx.fillText(a.label, a.x, a.y + 31);
       }
       ctx.restore();
     }
