@@ -15,6 +15,7 @@
   const MIN_ROPE_LENGTH = 58;
   const ROPE_SHOT_SPEED = 2700;
   const ENEMY_HOOK_RANGE = 500;
+  const MAX_PARTICLES = 600;
   const SAVE_KEY = 'rope_fighter_save_v1';
 
   function clamp(val, min, max) {
@@ -341,6 +342,7 @@
 
     spawnSparks(x, y, color = '#00e5ff', count = 14, speed = 340) {
       for (let i = 0; i < count; i++) {
+        if (this.particles.length >= MAX_PARTICLES) break;
         const ang = Math.random() * Math.PI * 2;
         const spd = speed * (0.3 + Math.random() * 0.85);
         this.particles.push({
@@ -359,6 +361,7 @@
 
     spawnDust(x, y, vxBase = 0, count = 5) {
       for (let i = 0; i < count; i++) {
+        if (this.particles.length >= MAX_PARTICLES) break;
         this.particles.push({
           x: x + (Math.random() - 0.5) * 16,
           y: y - Math.random() * 6,
