@@ -1166,13 +1166,13 @@
           const ny = dy / curDist;
 
           // Tangential pump force from A / D when swinging
-          if (input.left || input.right) {
+          const swingDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+          if (swingDir !== 0) {
             const tx = -ny;
             const ty = nx;
             // Ensure horizontal pump pushes in desired screen direction
-            const dir = input.right ? 1 : -1;
             const sign = tx >= 0 ? 1 : -1;
-            const pump = 880 * dir * sign;
+            const pump = 880 * swingDir * sign;
             player.vx += tx * pump * dt;
             player.vy += ty * pump * dt;
           }
