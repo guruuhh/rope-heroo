@@ -2564,6 +2564,9 @@
 
     _onKeyDown(e) {
       const code = e.code;
+      if (this.state === 'playing' && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(code)) {
+        e.preventDefault();
+      }
       if (code === 'Escape') {
         if (this.screens.howto.classList.contains('screen--active')) {
           this.closeModal('howto');
