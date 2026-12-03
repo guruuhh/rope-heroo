@@ -2855,7 +2855,11 @@
         const e = this.enemies[i];
         if (e.dead) continue;
         const dSeg = pointToSegmentDist(e.cx, e.cy, px, py, px + dirX * reach, py + dirY * reach);
-        if (dSeg <= 46) {
+        const blocked = this.solids.some((solid) => {
+          const hit = segmentVsAABB(px, py, e.cx, e.cy, solid, -1);
+          return hit && hit.t < 0.98;
+        });
+        if (dSeg <= 46 && !blocked) {
           hitAny = true;
           e.takeDamage(20, dirX * 360, -210, this, '#00e5ff');
           this.effects.spawnShockwave(e.cx, e.cy, '#00e5ff', 38);
