@@ -2532,7 +2532,9 @@
         (e) => {
           if (this.state !== 'playing') return;
           e.preventDefault();
-          this.input.wheelDelta += Math.sign(e.deltaY) * 44;
+          if (this.rope.mode === 'attached') {
+            this.input.wheelDelta += Math.sign(e.deltaY) * 44;
+          }
         },
         { passive: false }
       );
