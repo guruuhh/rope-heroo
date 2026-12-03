@@ -2367,6 +2367,8 @@
       this.touchControlsEl = document.getElementById('touch-controls');
 
       this.dom = {
+        menuSoundButton: document.getElementById('btn-menu-sound'),
+        hudSoundButton: document.getElementById('btn-hud-sound'),
         menuSoundDot: document.getElementById('menu-sound-dot'),
         menuSoundLabel: document.getElementById('menu-sound-label'),
         levelCard2: document.getElementById('level-card-2'),
@@ -2731,6 +2733,8 @@
 
     _refreshUI() {
       const s = this.saveData.settings;
+      this.dom.menuSoundButton.setAttribute('aria-pressed', String(s.sound));
+      this.dom.hudSoundButton.setAttribute('aria-pressed', String(s.sound));
       this.dom.menuSoundDot.classList.toggle('sound-dot--off', !s.sound);
       this.dom.menuSoundLabel.textContent = s.sound ? 'SOUND: ON' : 'SOUND: OFF';
       this.dom.hudSoundIcon.textContent = s.sound ? 'SND' : 'MUTE';
