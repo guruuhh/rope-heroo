@@ -81,13 +81,16 @@ body {
   opacity: 0;
   pointer-events: none;
   transform: scale(0.98);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 }
 
 .screen--active {
   opacity: 1;
   pointer-events: auto;
   transform: scale(1);
+  visibility: visible;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
 }
 
 .modal-backdrop {
@@ -481,11 +484,14 @@ select:focus-visible {
   pointer-events: none;
   z-index: 10;
   opacity: 0;
-  transition: opacity 0.22s ease;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0s linear 0.22s;
 }
 
 .hud-layer.hud--active {
   opacity: 1;
+  visibility: visible;
+  transition: opacity 0.22s ease, visibility 0s;
 }
 
 .hud-layer.hud--active button {
