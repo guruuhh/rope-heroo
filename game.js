@@ -2578,6 +2578,7 @@
 
     _onKeyDown(e) {
       const code = e.code;
+      if (e.repeat && ['Escape', 'KeyM', 'KeyR'].includes(code)) return;
       if (this.state === 'playing' && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(code)) {
         e.preventDefault();
       }
