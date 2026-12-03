@@ -2583,6 +2583,24 @@
 
     _onKeyDown(e) {
       const code = e.code;
+      if (code === 'Tab') {
+        const dialog = document.querySelector('.screen--active[role="dialog"]');
+        if (dialog) {
+          const focusable = dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled)');
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+            last.focus();
+            e.preventDefault();
+            return;
+          }
+          if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+            first.focus();
+            e.preventDefault();
+            return;
+          }
+        }
+      }
       if (e.repeat && ['Escape', 'KeyM', 'KeyR'].includes(code)) return;
       if (this.state === 'playing' && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(code)) {
         e.preventDefault();
@@ -2670,11 +2688,18 @@
     }
 
     openModal(name) {
+      this.modalReturnFocus = document.activeElement;
       this.screens[name].classList.add('screen--active');
+      const firstFocusable = this.screens[name].querySelector('button:not(:disabled)');
+      if (firstFocusable) firstFocusable.focus();
     }
 
     closeModal(name) {
       this.screens[name].classList.remove('screen--active');
+      if (this.modalReturnFocus && this.modalReturnFocus.isConnected) {
+        this.modalReturnFocus.focus();
+      }
+      this.modalReturnFocus = null;
     }
 
     showScreen(target) {
