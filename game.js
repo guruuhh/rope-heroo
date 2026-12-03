@@ -2540,22 +2540,23 @@
       const el = document.getElementById(id);
       if (!el) return;
       const start = (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
         e.preventDefault();
         this.sound.unlock();
         el.classList.add('active');
         handler(true);
+        if (e.pointerId !== undefined) el.setPointerCapture(e.pointerId);
       };
       const end = (e) => {
+        if (!el.classList.contains('active')) return;
         e.preventDefault();
         el.classList.remove('active');
         handler(false);
       };
-      el.addEventListener('touchstart', start, { passive: false });
-      el.addEventListener('touchend', end, { passive: false });
-      el.addEventListener('touchcancel', end, { passive: false });
-      el.addEventListener('mousedown', start);
-      el.addEventListener('mouseup', end);
-      el.addEventListener('mouseleave', end);
+      el.addEventListener('pointerdown', start);
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+      el.addEventListener('lostpointercapture', end);
     }
 
     _onKeyDown(e) {
