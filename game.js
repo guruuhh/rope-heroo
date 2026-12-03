@@ -2376,6 +2376,7 @@
         hudLevelCode: document.getElementById('hud-level-code'),
         hudLevelName: document.getElementById('hud-level-name'),
         hudHpText: document.getElementById('hud-hp-text'),
+        hudHpTrack: document.querySelector('.hp-track'),
         hudHpFill: document.getElementById('hud-hp-fill'),
         hudHpTrail: document.getElementById('hud-hp-trail'),
         hudGrappleStatus: document.getElementById('hud-grapple-status'),
@@ -3079,6 +3080,8 @@
 
       const hpPct = (this.player.hp / this.player.maxHp) * 100;
       this.dom.hudHpText.textContent = `${Math.ceil(this.player.hp)} / ${this.player.maxHp}`;
+      this.dom.hudHpTrack.setAttribute('aria-valuemax', String(this.player.maxHp));
+      this.dom.hudHpTrack.setAttribute('aria-valuenow', String(Math.ceil(this.player.hp)));
       this.dom.hudHpFill.style.width = `${hpPct}%`;
       this.dom.hudHpTrail.style.width = `${hpPct}%`;
       this.dom.hudHpFill.classList.toggle('hp-low', hpPct <= 30);
