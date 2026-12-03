@@ -2672,6 +2672,10 @@
       this.canvas.width = Math.floor(this.viewW * dpr);
       this.canvas.height = Math.floor(this.viewH * dpr);
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (this.level) {
+        this.cam.x = clamp(this.cam.x, 0, Math.max(0, this.level.worldW - this.viewW));
+        this.cam.y = clamp(this.cam.y, 0, Math.max(0, this.level.worldH - this.viewH));
+      }
     }
 
     _applyTouchVisibility() {
