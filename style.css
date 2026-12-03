@@ -728,8 +728,8 @@ select:focus-visible {
 /* ==================== TOUCH CONTROLS ==================== */
 .touch-controls {
   position: fixed;
-  inset: auto 0 16px 0;
-  padding: 0 18px;
+  inset: auto 0 calc(16px + env(safe-area-inset-bottom, 0px)) 0;
+  padding: 0 calc(18px + env(safe-area-inset-right, 0px)) 0 calc(18px + env(safe-area-inset-left, 0px));
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -1024,7 +1024,8 @@ select:focus-visible {
 
 @media (max-width: 480px) {
   .touch-controls {
-    padding: 0 10px;
+    padding-right: calc(10px + env(safe-area-inset-right, 0px));
+    padding-left: calc(10px + env(safe-area-inset-left, 0px));
   }
 
   .touch-left-pad,
