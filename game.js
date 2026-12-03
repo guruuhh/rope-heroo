@@ -1967,7 +1967,15 @@
           this.attackTimer = this.spec.attackCooldown;
           // Lunge slightly on strike
           this.vx = this.facing * (this.type === 'fast' ? 260 : 120);
-          if (Math.abs(player.cx - this.cx) <= this.spec.attackRange + 26 && Math.abs(player.cy - this.cy) <= 58) {
+          const blocked = solids.some((solid) => {
+            const hit = segmentVsAABB(this.cx, this.cy, player.cx, player.cy, solid, -1);
+            return hit && hit.t < 0.98;
+          });
+          if (
+            !blocked &&
+            Math.abs(player.cx - this.cx) <= this.spec.attackRange + 26 &&
+            Math.abs(player.cy - this.cy) <= 58
+          ) {
             player.takeDamage(this.spec.damage, this.facing * 290, -220, game);
           }
           game.effects.spawnSparks(this.cx + this.facing * 24, this.cy - 6, this.spec.color, 6, 180);
