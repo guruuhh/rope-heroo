@@ -795,6 +795,8 @@ select:focus-visible {
 .modal-card {
   width: min(680px, 100%);
   padding: 26px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
 }
 
 .modal-card--sm {
