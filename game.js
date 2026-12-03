@@ -2135,7 +2135,7 @@
       ctx.save();
       ctx.fillStyle = 'rgba(8, 12, 18, 0.85)';
       ctx.fillRect(bx - 1, by - 1, barW + 2, barH + 2);
-      ctx.fillStyle = this.spec.color;
+      ctx.fillStyle = ratio <= 0.25 ? '#ff3355' : ratio <= 0.5 ? '#ffaa00' : this.spec.color;
       ctx.fillRect(bx, by, barW * ratio, barH);
 
       if (this.alerted && this.state !== 'thrown') {
