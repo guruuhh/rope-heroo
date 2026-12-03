@@ -2847,7 +2847,11 @@
         const e = this.enemies[i];
         if (e.dead) continue;
         const d = dist(this.player.cx, this.player.cy, e.cx, e.cy);
-        if (d < minD) {
+        const blocked = this.solids.some((solid) => {
+          const hit = segmentVsAABB(this.player.cx, this.player.cy - 6, e.cx, e.cy, solid, -2);
+          return hit && hit.t < 0.95;
+        });
+        if (d < minD && !blocked) {
           minD = d;
           nearest = e;
         }
