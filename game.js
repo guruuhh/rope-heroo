@@ -2968,6 +2968,19 @@
           this.player.x += mp.dx;
           this.player.y += mp.dy;
         }
+        for (let j = 0; j < this.enemies.length; j++) {
+          const enemy = this.enemies[j];
+          if (
+            !enemy.dead &&
+            enemy.grounded &&
+            enemy.x + enemy.w > mp.x &&
+            enemy.x < mp.x + mp.w &&
+            Math.abs(enemy.y + enemy.h - mp.y) < 5
+          ) {
+            enemy.x += mp.dx;
+            enemy.y += mp.dy;
+          }
+        }
       }
 
       // Dynamic Hazards
