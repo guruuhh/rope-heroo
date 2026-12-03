@@ -285,8 +285,20 @@
         const def = SaveManager.defaultData();
         return {
           unlockedLevel: typeof parsed.unlockedLevel === 'number' ? clamp(parsed.unlockedLevel, 0, 1) : 0,
-          bestScores: Array.isArray(parsed.bestScores) ? [parsed.bestScores[0] || 0, parsed.bestScores[1] || 0] : [0, 0],
-          bestTimes: Array.isArray(parsed.bestTimes) ? [parsed.bestTimes[0] ?? null, parsed.bestTimes[1] ?? null] : [null, null],
+          bestScores: Array.isArray(parsed.bestScores)
+            ? [0, 1].map((i) =>
+                Number.isFinite(parsed.bestScores[i]) && parsed.bestScores[i] >= 0
+                  ? Math.floor(parsed.bestScores[i])
+                  : 0
+              )
+            : [0, 0],
+          bestTimes: Array.isArray(parsed.bestTimes)
+            ? [0, 1].map((i) =>
+                Number.isFinite(parsed.bestTimes[i]) && parsed.bestTimes[i] >= 0
+                  ? parsed.bestTimes[i]
+                  : null
+              )
+            : [null, null],
           settings: {
             sound: parsed.settings?.sound ?? def.settings.sound,
             volume: typeof parsed.settings?.volume === 'number' ? clamp(parsed.settings.volume, 0, 1) : def.settings.volume,
