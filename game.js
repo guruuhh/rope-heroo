@@ -2826,6 +2826,10 @@
       }
       if (best) {
         this.rope.shootAnchor(this.player, best.x, best.y, this.level.anchors, this.solids, this.effects, this.sound);
+      } else {
+        this.rope.blockedTimer = 0.7;
+        this.rope.setStatus('NO ANCHOR', 'status-blocked');
+        this.sound.ropeBlocked();
       }
     }
 
