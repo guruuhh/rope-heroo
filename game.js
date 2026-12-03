@@ -2473,6 +2473,7 @@
       });
 
       document.getElementById('btn-reset-progress').addEventListener('click', () => {
+        if (!window.confirm('Reset all unlocked levels and best scores?')) return;
         this.saveData.unlockedLevel = 0;
         this.saveData.bestScores = [0, 0];
         this.saveData.bestTimes = [null, null];
