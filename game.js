@@ -300,9 +300,9 @@
               )
             : [null, null],
           settings: {
-            sound: parsed.settings?.sound ?? def.settings.sound,
+            sound: typeof parsed.settings?.sound === 'boolean' ? parsed.settings.sound : def.settings.sound,
             volume: typeof parsed.settings?.volume === 'number' ? clamp(parsed.settings.volume, 0, 1) : def.settings.volume,
-            shake: parsed.settings?.shake ?? def.settings.shake,
+            shake: typeof parsed.settings?.shake === 'boolean' ? parsed.settings.shake : def.settings.shake,
             touch: ['auto', 'on', 'off'].includes(parsed.settings?.touch) ? parsed.settings.touch : 'auto'
           }
         };
